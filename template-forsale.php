@@ -63,7 +63,7 @@
 <div class="filte-section">
 	<div id="filters" class="button-group">
 		<button class="button status-item is-checked" data-filter="*">All</button>
-		<button class="button status-item" data-filter=".newseries">New 2026</button>
+		<button class="button status-item" data-filter=".newseries">New</button>
 		<button class="button status-item" data-filter=".comingsoon">Coming Soon</button>
 		<button class="button status-item" data-filter=".soldseries">Sold</button>
 	</div>
@@ -112,6 +112,33 @@ jQuery(document).ready(function(){
 	jQuery("#"+$srs_id+" .row").html(temp);			
 		
 	});
+});
+</script>
+<script>
+/* Mobile For Sale: delivery-area accordion + series pills dropdown */
+document.addEventListener("DOMContentLoaded", function () {
+  const mapToggle = document.querySelector(".forsale-intro__map-toggle");
+  if (mapToggle) {
+    mapToggle.addEventListener("click", function () {
+      const open = this.closest(".forsale-intro__map").classList.toggle("is-open");
+      this.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+  }
+
+  /* Series pills act as a dropdown on mobile (styled in custom.css) */
+  const seriesPills = document.querySelector(".series_sec2 .nav-pills");
+  const isMobile = window.matchMedia("(max-width: 991px)");
+  if (seriesPills) {
+    seriesPills.addEventListener("click", function (e) {
+      if (!isMobile.matches) return;
+      e.preventDefault();
+      // Bootstrap's own click handler still switches the tab; this only opens/closes the list
+      seriesPills.classList.toggle("is-open");
+    });
+    document.addEventListener("click", function (e) {
+      if (!seriesPills.contains(e.target)) seriesPills.classList.remove("is-open");
+    });
+  }
 });
 </script>
 <?php get_footer(); ?>
