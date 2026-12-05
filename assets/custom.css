@@ -1244,16 +1244,16 @@ p{font-size:16px;line-height:1.6;word-break: auto-phrase;}
 
 /* For Sale intro + shipping map (Figma 3748:3918) */
 .forsale-intro{display:flex;background:#16914E;margin-bottom:40px;}
-.forsale-intro__text{position:relative;flex:1 1 0;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:20px;padding:80px 60px;overflow:hidden;color:#fff;}
+.forsale-intro__text{position:relative;flex:1 1 0;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:20px;padding:60px;overflow:hidden;color:#fff;}
 .forsale-intro__text::before{content:"";position:absolute;inset:0;background:url(images/forsale-intro-bg.png) center/cover no-repeat;mix-blend-mode:multiply;opacity:.1;pointer-events:none;}
 .forsale-intro__text > *{position:relative;margin:0!important;}
 /* .innerhed_ prefix + !important beats the theme's .innerhed_ h1 Roboto/40px override */
 .innerhed_ .forsale-intro .forsale-intro__title{font-family:'Syne',sans-serif!important;font-size:36px!important;font-weight:700;line-height:1.2!important;text-transform:uppercase;color:#fff;max-width:517px;}
 .forsale-intro .forsale-intro__subtitle{color:#fff;}
 .forsale-intro__text p{font-family:'Roboto',sans-serif;font-size:18px;line-height:1.68!important;color:#fff;}
-.forsale-intro__map{flex:0 0 513px;display:flex;flex-direction:column;justify-content:center;background:#066A34;padding:40px 0 20px 60px;}
+.forsale-intro__map{flex:0 0 513px;display:flex;flex-direction:column;justify-content:center;background:#066A34;padding:20px; text-align:center;}
 .forsale-intro .forsale-intro__map-title{font-family:'Roboto',sans-serif;font-size:24px;font-weight:600;line-height:1.2!important;color:#fff;margin:0;}
-.forsale-intro__map img{display:block;width:100%;height:auto;}
+.forsale-intro__map img{display:block;width:280px;max-width:100%;height:auto; margin:0 auto;}
 @media (max-width: 1199px){
 	.forsale-intro__map{flex-basis:420px;padding-left:40px;}
 	.forsale-intro__text{padding:60px 40px;}
@@ -1623,3 +1623,72 @@ p{font-size:16px;line-height:1.6;word-break: auto-phrase;}
   object-fit: contain;
   display: block;
 }
+
+/* =====================================================================
+ * FOR SALE — MOBILE LAYOUT (<=767px) — START
+ * Markup: inc/theme-parts-custom.php (earchi_serie_archive_title / _categories)
+ *         template-forsale.php (filters + accordion/select JS)
+ * Desktop is unchanged: the new mobile-only elements are hidden above 767px.
+ * ===================================================================== */
+.forsale-intro__lead,
+.forsale-intro__map-toggle{display:none;}
+
+@media (max-width: 991px){
+	.forsale_cat_area{background:#F0F1F3;padding-bottom:40px;}
+
+	/* Intro: centered heading + short lead on the light background */
+	.forsale-intro{flex-direction:column;gap:16px;background:transparent;margin:0 0 16px;padding-top:28px;}
+	.forsale-intro__text{padding:0;gap:12px;text-align:center;align-items:center;}
+	.forsale-intro__text::before{content:none;}
+	.forsale-intro__text > p:not(.forsale-intro__lead),
+	.forsale-intro .forsale-intro__subtitle{display:none;}
+	.innerhed_ .forsale-intro .forsale-intro__title{font-family:'League Spartan',sans-serif!important;font-size:24px!important;font-weight:700;line-height:1.15!important;letter-spacing:.5px;color:#1A1A1A;max-width:340px;text-wrap:balance;}
+	.forsale-intro .forsale-intro__lead{display:block;font-family:'Roboto',sans-serif;font-size:15px;line-height:1.55!important;color:#555;max-width:320px;}
+
+	/* Delivery area accordion */
+	.forsale-intro__map{flex-basis:auto;display:block;padding:0;background:#1E3522;border-radius:8px;overflow:hidden;text-align:left;}
+	.forsale-intro__map-toggle{display:flex;align-items:center;gap:14px;width:100%;box-sizing:border-box;height:52px;padding:0 16px 0 14px;border:0;background:transparent;color:#fff;font-family:'Roboto',sans-serif;font-size:16px;font-weight:500;line-height:1.2;text-align:left;cursor:pointer;}
+	.forsale-intro__map-toggle span{flex:1 1 auto;}
+	.forsale-intro__map-truck{flex:none;color:#6FCF7C;}
+	.forsale-intro__map-chevron{flex:none;transition:transform .25s ease;}
+	.forsale-intro__map.is-open .forsale-intro__map-chevron{transform:rotate(180deg);}
+	.forsale-intro .forsale-intro__map-title,
+	.forsale-intro__map img{display:none;}
+	.forsale-intro__map.is-open img{display:block;width:100%;max-width:300px;margin:4px auto 0;padding:0 16px 20px;box-sizing:content-box;}
+
+	/* Series: the existing pills become a dropdown (beats earchi style.css + earlier custom.css rules) */
+	.forsale_cat_area .series_sec2{margin-top:0!important;}
+	.forsale_cat_area .series_sec2 .nav.nav-pills{display:block;position:relative;box-sizing:border-box;min-height:52px;margin:0 0 12px!important;padding:7px 52px 7px 14px;background:#fff linear-gradient(#D6D9DD,#D6D9DD) no-repeat right 44px top 13px/1px 24px;border:1px solid #D6D9DD;border-radius:8px;cursor:pointer;}
+	.forsale_cat_area .series_sec2 .nav-pills::before{content:"Series";display:block;font-family:'Roboto',sans-serif;font-size:11px;font-weight:500;letter-spacing:1px;line-height:13px;text-transform:uppercase;color:#666;}
+	.forsale_cat_area .series_sec2 .nav-pills::after{content:"";position:absolute;top:19px;right:17px;width:8px;height:8px;border-right:2px solid #333;border-bottom:2px solid #333;transform:rotate(45deg);transition:transform .25s ease;pointer-events:none;}
+	.forsale_cat_area .series_sec2 .nav-pills.is-open::after{top:23px;transform:rotate(-135deg);}
+	.forsale_cat_area .series_sec2 .nav-pills .nav-item{display:none;flex:none;width:auto!important;margin:0!important;padding:0!important;text-align:left;}
+	.forsale_cat_area .series_sec2 .nav-pills .nav-item::before{content:none!important;display:none!important;}
+	.forsale_cat_area .series_sec2 .nav-pills .nav-item:has(.nav-link.active){display:block;}
+	.forsale_cat_area .series_sec2 .nav-pills .nav-item .nav-link{display:flex;align-items:center;gap:0;width:auto;margin:0;padding:0;background:transparent;font-family:'Roboto',sans-serif;font-size:16px!important;font-weight:400;line-height:22px;color:#1A1A1A!important;}
+	/* Series count as a small badge after the name */
+	.forsale_cat_area .series_sec2 .nav-pills .nav-item .nav-link span,
+	.forsale_cat_area .series_sec2 .nav-pills .nav-item .nav-link:hover span,
+	.forsale_cat_area .series_sec2 .nav-pills .nav-item .nav-link.active span{order:2;display:inline-block!important;width:auto;min-width:24px;height:20px;margin:0 0 0 8px;padding:0 7px;border-radius:10px;background:#E4EFE5!important;color:#3E6E42!important;font-size:12px;font-weight:600;line-height:20px;text-align:center;}
+	/* "VIEW ALL" reads "All Series" in the dropdown */
+	.forsale_cat_area .series_sec2 .nav-pills .nav-item:first-child .nav-link{font-size:0!important;}
+	.forsale_cat_area .series_sec2 .nav-pills .nav-item:first-child .nav-link::after{content:"All Series";order:1;font-size:16px;}
+	/* Open: every series listed, current one highlighted */
+	.forsale_cat_area .series_sec2 .nav-pills.is-open .nav-item{display:block;}
+	.forsale_cat_area .series_sec2 .nav-pills.is-open .nav-item .nav-link{padding:9px 0;}
+	.forsale_cat_area .series_sec2 .nav-pills.is-open .nav-item + .nav-item{border-top:1px solid #ECEDEF;}
+	.forsale_cat_area .series_sec2 .nav-pills.is-open .nav-item .nav-link.active{color:#3E6E42!important;font-weight:600;}
+
+	/* Status filter: single segmented pill (beats the template's inline <style>) */
+	.filte-section{margin:0 0 20px;padding:0;}
+	.filte-section #filters.button-group{flex-wrap:nowrap;gap:0;margin:0 auto;padding:4px;max-width:100%;background:#fff;border:1px solid #D6D9DD;border-radius:999px;}
+	.filte-section #filters .status-item{flex:1 1 auto;width:auto;min-width:0;min-height:36px;margin:0;padding:0 10px;border:0;border-radius:999px;background:transparent;color:#444;font-family:'League Spartan',sans-serif;font-size:14px;font-weight:700;letter-spacing:1px;line-height:1;white-space:nowrap;}
+	.filte-section #filters .status-item::before{content:none;}
+	.filte-section #filters .status-item:hover{background:transparent;color:#1E3522;}
+	.filte-section #filters .status-item.is-checked{background:#3E6E42;color:#fff;}
+	.filte-section #filters .status-item__year{display:none;}
+}
+@media (max-width: 374px){
+	.filte-section #filters .status-item{padding:0 6px;font-size:12px;letter-spacing:.5px;}
+}
+/* ===== FOR SALE — MOBILE LAYOUT — END ===== */

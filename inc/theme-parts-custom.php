@@ -1530,6 +1530,8 @@ function earchi_serie_archive_title() {
               if ( !empty( $earchi_options['earchi_serie_archive_title'] ) ) {
                 $html .= '<h1 class="forsale-intro__title">' . $earchi_options['earchi_serie_archive_title'] . '</h1>';
               }
+              /* Mobile-only short intro (hidden on desktop via custom.css) */
+              $html .= '<p class="forsale-intro__lead">Browse our beautifully designed Cavco homes, available now and ready for delivery.</p>';
               if ( !empty( $earchi_options['earchi_serie_archive_sub_title'] ) ) {
                 $html .= '<h6 class="forsale-intro__subtitle">' . $earchi_options['earchi_serie_archive_sub_title'] . '</h6>';
               }
@@ -1543,6 +1545,12 @@ function earchi_serie_archive_title() {
 
           /* For Sales Map - white outline from the Figma design; the theme-option map image is green-on-white and unreadable here */
           $html .= '<div class="forsale-intro__map">';
+              /* Mobile-only accordion toggle (hidden on desktop via custom.css) */
+              $html .= '<button type="button" class="forsale-intro__map-toggle" aria-expanded="false">';
+                  $html .= '<svg class="forsale-intro__map-truck" width="22" height="18" viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 3.5A1.5 1.5 0 0 1 2.5 2h11A1.5 1.5 0 0 1 15 3.5V15H1z"/><path d="M15 7h4.2l3.8 4.3V15h-8z"/><circle cx="5.5" cy="16" r="2"/><circle cx="18" cy="16" r="2"/></svg>';
+                  $html .= '<span>View Our Delivery Area</span>';
+                  $html .= '<svg class="forsale-intro__map-chevron" width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5l4 4 4-4"/></svg>';
+              $html .= '</button>';
               $map_txt = !empty( $earchi_options['earchi_serie_archive_map_txt'] ) ? $earchi_options['earchi_serie_archive_map_txt'] : 'Shipping homes to:';
               $html .= '<p class="forsale-intro__map-title">' . $map_txt . '</p>';
               $html .= '<img src="' . get_stylesheet_directory_uri() . '/assets/images/forsale-shipping-map.svg" alt="Map of the states we ship homes to: WA, OR, CA, ID, NV, MT, WY, UT, AZ, CO, NM, ND, SD, NE, KS, OK and TX" width="453" height="420">';
@@ -1621,6 +1629,7 @@ $uncategory_count = $uncategory_query->found_posts;
                     $is_first = false;
                   }
               $html .= '</ul>';
+
           $html .= '</div>';
       $html .= '</div>';
 
